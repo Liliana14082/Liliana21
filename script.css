@@ -1,0 +1,430 @@
+/* Variáveis de Cores e Estilo */
+:root {
+    --gold: #c5a059;
+    --dark: #121212;
+    --light: #f9f9f9;
+    --white: #ffffff;
+    --gray: #888;
+    --shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Configurações Base */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    color: #333; 
+    line-height: 1.6; 
+    scroll-behavior: smooth; 
+}
+
+h1, h2, h3 { 
+    font-family: 'Playfair Display', serif; 
+}
+
+section { 
+    padding: 80px 10%; 
+}
+
+/* Botões e Elementos de Interação */
+.btn { 
+    padding: 12px 25px; 
+    border-radius: 4px; 
+    border: none; 
+    cursor: pointer; 
+    transition: 0.3s; 
+    font-weight: 600; 
+    text-decoration: none; 
+    display: inline-block; 
+    text-align: center; 
+}
+
+.btn-gold { 
+    background: var(--gold); 
+    color: white; 
+}
+
+.btn-gold:hover { 
+    background: #a68648; 
+    transform: translateY(-2px); 
+}
+
+.btn-outline { 
+    border: 1px solid white; 
+    color: white; 
+    margin-left: 10px; 
+}
+
+/* Navegação (Navbar) */
+nav { 
+    background: var(--dark); 
+    padding: 1rem 10%; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    position: fixed; 
+    width: 100%; 
+    z-index: 1000; 
+}
+
+.logo { 
+    color: var(--gold); 
+    font-size: 1.3rem; 
+    font-weight: bold; 
+    letter-spacing: 2px; 
+}
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+    gap: 20px; 
+    align-items: center; 
+}
+
+.nav-links a { 
+    color: white; 
+    text-decoration: none; 
+    font-size: 0.8rem; 
+    text-transform: uppercase; 
+    transition: 0.3s; 
+}
+
+.nav-links a:hover { 
+    color: var(--gold); 
+}
+
+.admin-trigger { 
+    border: 1px solid var(--gold); 
+    padding: 5px 12px; 
+    border-radius: 4px; 
+    color: var(--gold) !important; 
+}
+
+/* Hero Section */
+#home {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover; 
+    background-position: center;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    color: white; 
+    text-align: center;
+}
+
+#home h1 { 
+    font-size: 4rem; 
+    margin-bottom: 1rem; 
+}
+
+/* Secção História */
+.history-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 50px; 
+    align-items: center; 
+}
+
+.history-text h2 { 
+    font-size: 2.5rem; 
+    color: var(--gold); 
+    margin-bottom: 1.5rem; 
+}
+
+.history-img img { 
+    width: 100%; 
+    border-radius: 8px; 
+    box-shadow: 15px 15px 0 var(--gold); 
+}
+
+.promo-box { 
+    background: #fdf2e9; 
+    padding: 15px; 
+    border-left: 4px solid var(--gold); 
+    margin-top: 20px; 
+    font-weight: 600; 
+}
+
+/* Ementa e Filtros */
+#ementa { 
+    background: var(--light); 
+}
+
+.section-header { 
+    text-align: center; 
+    margin-bottom: 40px; 
+}
+
+.menu-tabs { 
+    text-align: center; 
+    margin-bottom: 40px; 
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+}
+
+.tab-btn { 
+    background: white; 
+    border: 1px solid var(--gold); 
+    color: var(--gold); 
+    padding: 8px 18px; 
+    cursor: pointer; 
+    border-radius: 20px; 
+    transition: 0.3s; 
+    font-weight: 600; 
+}
+
+.tab-btn.active, .tab-btn:hover { 
+    background: var(--gold); 
+    color: white; 
+}
+
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px; 
+}
+
+.menu-card { 
+    background: white; 
+    padding: 25px; 
+    border-radius: 8px; 
+    box-shadow: var(--shadow); 
+    position: relative; 
+    transition: 0.3s; 
+}
+
+.menu-card:hover { 
+    transform: translateY(-5px); 
+}
+
+.price { 
+    color: var(--gold); 
+    font-weight: bold; 
+    font-size: 1.1rem; 
+    text-align: right; 
+    display: block; 
+    margin-bottom: 5px; 
+}
+
+.badge { 
+    background: #27ae60; 
+    color: white; 
+    padding: 3px 10px; 
+    font-size: 0.7rem; 
+    border-radius: 3px; 
+    position: absolute; 
+    top: -10px; 
+    left: 20px; 
+    z-index: 10; 
+}
+
+.allergens-list { 
+    font-size: 0.75rem; 
+    color: var(--gray); 
+    margin-top: 15px; 
+    border-top: 1px dashed #eee; 
+    padding-top: 10px; 
+}
+
+/* Acompanhamentos (Dose Extra) */
+.extras-container { 
+    margin-top: 60px; 
+    background: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: var(--shadow); 
+}
+
+.extras-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+
+.extra-item { 
+    display: flex; 
+    justify-content: space-between; 
+    border-bottom: 1px solid #eee; 
+    padding: 5px 0; 
+    font-size: 0.9rem; 
+}
+
+/* Formulário de Reservas */
+#reservas { 
+    background: var(--dark); 
+    color: white; 
+}
+
+.reserva-form { 
+    max-width: 800px; 
+    margin: auto; 
+}
+
+.form-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px; 
+}
+
+.full { 
+    grid-column: span 2; 
+}
+
+input, select, textarea { 
+    padding: 12px; 
+    background: #1a1a1a; 
+    border: 1px solid #333; 
+    color: white; 
+    border-radius: 4px; 
+    width: 100%; 
+    font-family: inherit; 
+}
+
+input:focus, select:focus, textarea:focus { 
+    border-color: var(--gold); 
+    outline: none; 
+}
+
+/* Galeria de Imagens */
+.gallery { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 15px; 
+}
+
+.gallery img { 
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover; 
+    border-radius: 4px; 
+    transition: 0.3s; 
+    cursor: pointer; 
+}
+
+.gallery img:hover { 
+    filter: brightness(0.6); 
+    transform: scale(1.02); 
+}
+
+/* Rodapé (Footer) */
+footer { 
+    background: #000; 
+    color: var(--gray); 
+    padding: 50px 10% 20px; 
+}
+
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 40px; 
+}
+
+.footer-col h3 { 
+    color: var(--gold); 
+    margin-bottom: 15px; 
+}
+
+.social-icons a { 
+    font-size: 1.5rem; 
+    color: var(--gold); 
+    margin-right: 15px; 
+}
+
+.map { 
+    height: 200px; 
+    margin-top: 15px; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    border: 1px solid #222; 
+}
+
+/* Modal de Administração */
+#adminModal { 
+    display: none; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.85); 
+    z-index: 2000; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.prato-card {
+    transition: transform 0.3s ease;
+    border-bottom: 2px solid #c5a059;
+    padding: 15px;
+}
+
+.prato-card:hover {
+    transform: scale(1.05);
+    background-color: #fffaf0;
+    cursor: pointer;
+}
+
+.admin-box { 
+    background: white; 
+    padding: 35px; 
+    border-radius: 8px; 
+    width: 320px; 
+    text-align: center; 
+    color: #333; 
+}
+
+.admin-box input { 
+    background: #f4f4f4; 
+    color: #333; 
+    margin-bottom: 12px; 
+    border: 1px solid #ddd; 
+}
+
+.close-btn { 
+    background: none; 
+    border: none; 
+    color: #e74c3c; 
+    cursor: pointer; 
+    margin-top: 15px; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+}
+.filtros-ementa .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #b8945e; /* A cor dourada do teu projeto */
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.filtros-ementa .btn:hover {
+    background-color: #96794b;
+}
+/* Ajustes para Dispositivos Móveis */
+@media (max-width: 768px) {
+    .history-grid, .form-grid { 
+        grid-template-columns: 1fr; 
+    }
+    
+    #home h1 { 
+        font-size: 2.5rem; 
+    }
+    .nav-links { 
+        display: none; /* Menu hambúrguer pode ser implementado aqui */
+    }
+    section { 
+        padding: 60px 5%; 
+    }
+}

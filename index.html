@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residencial Estância | Website Oficial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --light: #f4f4f4;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Configurações Gerais */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; color: #333; line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        section { padding: 80px 10%; }
+        .btn { padding: 12px 25px; border-radius: 5px; border: none; cursor: pointer; transition: 0.3s; font-weight: 600; text-decoration: none; display: inline-block; }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-gold:hover { background: #a68648; transform: translateY(-2px); }
+
+        /* Navegação */
+        nav { background: rgba(18,18,18,0.98); padding: 1rem 10%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; z-index: 1000; border-bottom: 1px solid #333; }
+        .logo { color: var(--gold); font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--gold); }
+        .admin-trigger { border: 1px solid var(--gold); padding: 5px 10px; border-radius: 4px; }
+
+        /* Hero */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+        #home h1 { font-size: 4.5rem; margin-bottom: 1rem; }
+        #home p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; }
+
+        /* História */
+        .history-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .history-text h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+        .history-img img { width: 100%; border-radius: 10px; box-shadow: var(--shadow); }
+
+        /* Ementa */
+        #ementa { background: var(--light); }
+        .menu-tabs { text-align: center; margin-bottom: 40px; }
+        .tab-btn { background: none; border: 1px solid var(--gold); padding: 8px 20px; cursor: pointer; margin: 5px; border-radius: 4px; transition: 0.3s; }
+        .tab-btn.active { background: var(--gold); color: white; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .menu-card { background: white; padding: 20px; border-radius: 8px; box-shadow: var(--shadow); position: relative; transition: 0.4s; }
+        .price { color: var(--gold); font-weight: bold; font-size: 1.2rem; float: right; }
+        .badge { background: #27ae60; color: white; padding: 2px 8px; font-size: 0.7rem; border-radius: 3px; position: absolute; top: -10px; left: 20px; z-index: 10; }
+        .allergens-list { font-size: 0.7rem; color: #777; margin-top: 10px; border-top: 1px dashed #ddd; padding-top: 10px; }
+
+        /* Reservas */
+        #reservas { background: var(--dark); color: white; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: auto; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #333; background: #1a1a1a; color: white; border-radius: 5px; }
+        .full { grid-column: span 2; }
+
+        /* Galeria */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 5px; transition: 0.3s; cursor: pointer; }
+        .gallery img:hover { transform: scale(1.05); }
+
+        /* Reviews */
+        .reviews { display: flex; gap: 20px; overflow-x: auto; padding: 20px 0; }
+        .review-card { min-width: 300px; background: white; padding: 20px; border-radius: 10px; border-left: 5px solid var(--gold); box-shadow: var(--shadow); color: #333; }
+
+        /* Footer */
+        footer { background: #000; color: #888; padding: 60px 10% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-grid h3 { color: var(--gold); margin-bottom: 20px; }
+        .social-icons a { font-size: 1.5rem; color: var(--gold); margin-right: 15px; text-decoration: none; }
+        .map { height: 250px; background: #222; margin-top: 10px; border-radius: 10px; overflow: hidden; }
+
+        /* Admin Modal */
+        #adminModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .admin-box { background: white; padding: 40px; border-radius: 10px; width: 350px; text-align: center; }
+
+        @media (max-width: 768px) {
+            .history-grid, .form-grid { grid-template-columns: 1fr; }
+            #home h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">RESIDENCIAL ESTÂNCIA</div>
+        <ul class="nav-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#historia">O Restaurante</a></li>
+            <li><a href="#ementa">Ementa</a></li>
+            <li><a href="#reservas">Reservas</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#" class="admin-trigger" onclick="openAdmin()">Login Admin</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Sabor com Tradição</h1>
+        <p>Desde 1990, servindo a melhor gastronomia regional com o conforto que a sua família merece.</p>
+        <div class="cta-buttons">
+            <a href="#reservas" class="btn btn-gold">Reservar Mesa</a>
+            <a href="#ementa" class="btn" style="border: 1px solid white; color: white; margin-left: 10px;">Ver Menu</a>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="history-grid">
+            <div class="history-text">
+                <h2>A Nossa História</h2>
+                <p>A restauração é o elemento que melhor define a Estância. O espaço é conhecido pelo seu ambiente acolhedor e pela cozinha tradicional portuguesa, feita de forma simples, honesta e com sabores caseiros.</p>
+                <p>A ementa assenta em pratos típicos preparados com ingredientes frescos selecionados diariamente, respeitando a autenticidade da região.</p>
+                <div style="margin-top: 20px;">
+                    <p><strong>Promoção:</strong> <span style="color:var(--gold)">10% Desconto em Takeaway às Terças-Feiras!</span></p>
+                </div>
+            </div>
+            <div class="history-img">
+                <img src="img/historia.jpg" alt="História do Restaurante">
+            </div>
+        </div>
+    </section>
+
+    <section id="ementa">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2>Ementa Online</h2>
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('all', this)">Todos</button>
+                <button class="tab-btn" onclick="filterMenu('entradas', this)">Entradas</button>
+                <button class="tab-btn" onclick="filterMenu('peixe', this)">Peixe</button>
+                <button class="tab-btn" onclick="filterMenu('carne', this)">Carne</button>
+                <button class="tab-btn" onclick="filterMenu('vegetariano', this)">Vegetariano</button>
+                <button class="tab-btn" onclick="filterMenu('sobremesas', this)">Sobremesas</button>
+            </div>
+        </div>
+
+        <div class="menu-grid" id="menuContainer">
+            <div class="menu-card" data-category="entradas"><h3>Couvert</h3><span class="price">2.00€</span><p>Pão, Azeitonas, Patê.</p></div>
+            <div class="menu-card" data-category="entradas"><h3>Camarão Natural</h3><span class="price">9.50€</span></div>
+            <div class="menu-card" data-category="entradas"><h3>Sopa do Dia</h3><span class="price">2.00€</span></div>
+            <div class="menu-card" data-category="entradas"><h3>Salgados</h3><span class="price">0,70€</span><p>Rissóis, Croquete, pasteis de Bacalhau, etc..</p></div>
+
+            <div class="menu-card" data-category="peixe">
+                <span class="badge">Mais Pedido</span>
+                <h3>Bacalhau c/ Brôa</h3><span class="price">29.00€</span>
+                <p>Batatas a murro e legumes.</p>
+            </div>
+            <div class="menu-card" data-category="peixe"><h3>Espetada Marisco</h3><span class="price">16.00€</span></div>
+            <div class="menu-card" data-category="peixe"><h3>Bacalhau c/ Natas</h3><span class="price">12.50€</span></div>
+            <div class="menu-card" data-category="peixe"><h3>Bacalhau c/ Broa</h3><span class="price">29.00€/15.50€</span></div>
+           <div class="menu-card" data-category="peixe"><h3>Polvo à lagareiro</h3><span class="price">34.50€/18.00€</span></div>
+          <div class="menu-card" data-category="peixe"><h3>bacalhau da Estância</h3><span class="price">29.00€/15.50€</span></div>
+           <div class="menu-card" data-category="peixe"><h3>Espetada de Marisco</h3><span class="price">30.00€/18.00€</span></div> 
+
+            <div class="menu-card" data-category="carne"><h3>Bife à Estância</h3><span class="price">14.50€</span><p>Bife da Vazia grelhado c/ molho de cogumelos, arroz e batatas fritas</p></div>
+            <div class="menu-card" data-category="carne"><h3>Vitela Assada</h3><span class="price">15.50€</span></div>
+            <div class="menu-card" data-category="carne"><h3>Alheira de caça</h3><span class="price">14.50€</span></div>
+            <div class="menu-card" data-category="carne"><h3>Bife c/ Cogumelhos</h3><span class="price">14,50€</span></div>
+            <div class="menu-card" data-category="carne"><h3>Vitela à Estância</h3><span class="price">30.00€/15.50€</span><p> Nacos de vitela assada,acompahada de batatas assadas e legumes</p></div>
+            <div class="menu-card" data-category="carne"><h3>Prego</h3><span class="price">14,00€</span><p>Bife da Vazia de Vaca grelhado c/batatas fritas e arroz</p></div>
+            <div class="menu-card" data-category="carne">
+                <span class="badge" style="background:#8e44ad">Sugestão</span>
+                <h3>Mar e Terra</h3><span class="price">18.00€</span>
+            </div>
+
+            <div class="menu-card" data-category="vegetariano"><h3>Lasanha Vegan</h3><span class="price">13.50€</span></div>
+            <div class="menu-card" data-category="vegetariano"><h3>Legumes à Brás</h3><span class="price">12.50€</span></div>
+            <div class="menu-card" data-category="vegetariano"><h3> Omelete Vegetariana</h3><span class="price">12.50€</span></div>
+
+            <div class="menu-card" data-category="sobremesas"><h3>Natas do Céu</h3><span class="price">3.00€</span></div>
+            <div class="menu-card" data-category="sobremesa"><h3>Pudim Caseiro</h3><span class="price">3.00€</span></div>
+            <div class="menu-card" data-category="sobremesa"><h3>Salada de Fruta</h3><span class="price">3.00€</span></div>
+            <div class="menu-card" data-category="sobremesa"><h3>Brownie c/ Bola de Gelado</h3><span class="price">3.50€</span></div>
+            <div class="menu-card" data-category="sobremesa"><h3>Cheasecake de Maracuja</h3><span class="price">3.50€</span></div>
+            <div class="menu-card" data-category="sobremesa"><h3>Mousses</h3><span class="price">3.00€</span><p>Chocolate,oreo, manga e Maracujá</p></div>
+        </div>
+    </section>
+
+    <section id="reservas">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2>Reservas & Pedidos Takeaway</h2>
+            <p>Escolha o serviço pretendido abaixo</p>
+        </div>
+      <form id="bookingForm">
+    <div class="form-grid">
+        <select class="full" id="serviceType" name="tipo_servico">
+            <option value="mesa">Reservar Mesa no Restaurante</option>
+            <option value="takeaway">Encomenda para Takeaway</option>
+        </select>
+        <input type="text"   name="nome"      placeholder="Nome Completo" required>
+        <input type="tel"    name="telefone"  placeholder="Telefone" required>
+        <input type="email"  name="email"     placeholder="E-mail" required>
+        <input type="date"   name="data"      required>
+        <input type="time"   name="hora"      required>
+        <input type="number" name="pessoas"   placeholder="Nº de Pessoas" min="1" required>
+        <textarea class="full" name="observacoes" rows="4" placeholder="Alguma observação ou alergia?"></textarea>
+        <button type="submit" class="btn btn-gold full">Enviar Pedido Online</button>
+    </div>
+</form>
+    </section>
+
+    <section id="galeria">
+        <h2 style="text-align: center; margin-bottom: 40px;">Galeria</h2>
+        <div class="gallery">
+            <img src="img/historia.jpg" alt="1">
+            <img src="img/images.jpg" alt="2">
+            <img src="img/sala.jpg" alt="3">
+            <img src="img/comida.jpg" alt="4">
+            <img src="img/peixe.jpg" alt="5">
+            <img src="img/jardim.jpg" alt="6">
+        </div>
+    </section>
+
+    <section id="reviews" style="background: var(--light);">
+        <h2 style="text-align: center; margin-bottom: 40px;">Avaliações</h2>
+        <div class="reviews">
+            <div class="review-card">
+                <p>"Comida fantástica e o serviço foi impecável. O bacalhau é obrigatório!"</p>
+                <h4 style="margin-top: 15px;">- João Silva</h4>
+            </div>
+            <div class="review-card">
+                <p>"Excelente ambiente para jantares de família. Recomendo o sistema de reservas."</p>
+                <h4 style="margin-top: 15px;">- Maria Santos</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-phone"></i> +351 234 747 514</p>
+                <p><i class="fas fa-envelope"></i> geral@estancia.pt</p>
+                <p><i class="fas fa-map-marker-alt"></i> Oliveira do Bairro, Portugal</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="https://facebook.com/residencialestancia" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://instagram.com/residencialestancia" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Horário</h3>
+                <p>Segunda a Domingo</p>
+                <p>Aberto: 07:00 - 22:00</p>
+            </div>
+            <div class="footer-col">
+                <h3>Localização</h3>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.5!2d-8.5!3d40.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDMwJzAwLjAiTiA4wrAzMCcwMC4wIlc!5e0!3m2!1spt-PT!2spt!4v123456789" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #222; margin: 40px 0;">
+        <p style="text-align: center; font-size: 0.8rem;">© 2026 Residencial Estância - Projeto PAP. Todos os direitos reservados.</p>
+    </footer>
+
+   <div id="adminModal">
+    <div class="admin-box">
+        <h3>Área Admin</h3>
+        <!-- SUBSTITUI o form atual por: -->
+<form id="adminForm">
+    <input type="text" id="adminUser" name="usuario" placeholder="Utilizador" required style="background: #eee; color: #000; margin-bottom: 10px;">
+    <input type="password" id="adminPass" name="senha" placeholder="Senha" required style="background: #eee; color: #000; margin-bottom: 20px;">
+    <button type="submit" class="btn btn-gold" style="width: 100%;">Entrar</button>
+</form>
+        <button onclick="closeAdmin()" style="margin-top: 15px; background: none; border: none; color: red; cursor: pointer;">Cancelar</button>
+    </div>
+</div>
+
+    <script>
+        // Função Admin
+        function openAdmin() { document.getElementById('adminModal').style.display = 'flex'; }
+        function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+
+        // Lógica de Filtragem da Ementa
+        function filterMenu(category, btn) {
+            // Remover classe ativa de todos os botões e adicionar ao atual
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Mostrar/Ocultar itens
+            const items = document.querySelectorAll('.menu-card');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('adminModal')) closeAdmin();
+        }
+    </script>
+    <script>
+    // Verificar se o URL tem um parâmetro de sucesso (ex: reservas.php?sucesso=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('sucesso')) {
+        alert('Reserva enviada com sucesso! Aguarde o nosso contacto.');
+    }
+</script>
+
+</body>
+</html>
